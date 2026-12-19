@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rextone (Beta)</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101014;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 25px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #a78bfa;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.beta {
+  color: #aaa;
+  font-size: 12px;
+}
+
+h2 {
+  margin-top: 40px;
+}
+
+.card {
+  background: #202027;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.cover {
+  background: linear-gradient(135deg, #5b21b6, #171724);
+  height: 220px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+}
+
+button {
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  margin-top: 15px;
+}
+
+input {
+  margin-top: 15px;
+  max-width: 100%;
+}
+
+audio {
+  width: 100%;
+  margin-top: 15px;
+}
+
+p {
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">REXTONE.</div>
+  <div class="beta">BETA VERSION</div>
+</header>
+
+<h2>Welcome to Rextone</h2>
+<p>Your music, your atmosphere.</p>
+
+<div class="card">
+  <div class="cover">♫</div>
+
+  <h3 id="songName">Belum ada lagu</h3>
+  <p>Pilih musik dari perangkatmu.</p>
+
+  <input type="file" id="music" accept="audio/*">
+
+  <audio id="player" controls></audio>
+</div>
+
+<script>
+const music = document.getElementById("music");
+const player = document.getElementById("player");
+const songName = document.getElementById("songName");
+
+music.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (file) {
+    player.src = URL.createObjectURL(file);
+    songName.textContent = file.name;
+  }
+});
+</script>
+
+</body>
+</html>
